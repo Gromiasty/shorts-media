@@ -1002,5 +1002,12 @@
   "prompt": "synthesized medieval loop (local Python), weak - not used in #10",
   "film": "matchlock (#10)",
   "date": "2026-11-26"
+ },
+ {
+  "name": "mus_somber",
+  "file": "sfx/music/mus_somber.mp3",
+  "prompt": "procedural (numpy): slow piano notes over a soft string pad, A minor (Am F C G), 62 s, claude/13/music.py",
+  "film": "#13 Hiroshima",
+  "date": "2026-11-30"
  }
 ]
