@@ -1009,5 +1009,12 @@
   "prompt": "procedural (numpy): slow piano notes over a soft string pad, A minor (Am F C G), 62 s, claude/13/music.py",
   "film": "#13 Hiroshima",
   "date": "2026-11-30"
+ },
+ {
+  "name": "tok",
+  "prompt": "Single cartoon hollow metallic tok, a shell bouncing off a thick steel plate, short comedic ping-pong like knock, clean, no explosion",
+  "film": "sloped_armor",
+  "date": "2026-12-01",
+  "file": "effects/tok.mp3"
  }
 ]
