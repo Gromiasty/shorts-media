@@ -1016,5 +1016,68 @@
   "film": "sloped_armor",
   "date": "2026-12-01",
   "file": "effects/tok.mp3"
+ },
+ {
+  "name": "meow_cute",
+  "prompt": "a single cute small cat meow, high pitched, adorable, close mic, no background",
+  "film": "egypt_cats",
+  "date": "2026-12-15",
+  "file": "effects/meow_cute.mp3"
+ },
+ {
+  "name": "meow_happy",
+  "prompt": "a happy chirpy cat trill meow, cute, short, clean",
+  "film": "egypt_cats",
+  "date": "2026-12-15",
+  "file": "effects/meow_happy.mp3"
+ },
+ {
+  "name": "purr",
+  "prompt": "a cat purring softly and contentedly, close up, loopable",
+  "film": "egypt_cats",
+  "date": "2026-12-15",
+  "file": "effects/purr.mp3"
+ },
+ {
+  "name": "kitten_mew",
+  "prompt": "a tiny kitten mew, very cute, short, clean",
+  "film": "egypt_cats",
+  "date": "2026-12-15",
+  "file": "effects/kitten_mew.mp3"
+ },
+ {
+  "name": "hiss_cartoon",
+  "prompt": "a short comedic cartoon snake hiss, playful",
+  "film": "egypt_cats",
+  "date": "2026-12-15",
+  "file": "effects/hiss_cartoon.mp3"
+ },
+ {
+  "name": "fanfare_tiny",
+  "prompt": "a tiny silly toy trumpet fanfare, comedic, short, royal",
+  "film": "egypt_cats",
+  "date": "2026-12-15",
+  "file": "effects/fanfare_tiny.mp3"
+ },
+ {
+  "name": "crowd_aww",
+  "prompt": "a small group of people going awww in unison, adorable reaction",
+  "film": "egypt_cats",
+  "date": "2026-12-15",
+  "file": "effects/crowd_aww.mp3"
+ },
+ {
+  "name": "ship_horn",
+  "prompt": "an old steamship horn blast at a foggy harbor, single blast",
+  "film": "egypt_cats",
+  "date": "2026-12-15",
+  "file": "effects/ship_horn.mp3"
+ },
+ {
+  "name": "meow_grumpy",
+  "prompt": "a grumpy annoyed cat mrrow, short, comedic",
+  "film": "egypt_cats",
+  "date": "2026-12-15",
+  "file": "effects/meow_grumpy.mp3"
  }
 ]
