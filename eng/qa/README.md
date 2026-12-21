@@ -1,6 +1,6 @@
 # eng/qa: automatic quality gates for cartoon Shorts
 
-Two checks, both read-only, both exit 1 on FAIL (so a script or an autopilot can stop on them). Guideline section 2c.
+Seven checks, all read-only, both exit 1 on FAIL (so a script or an autopilot can stop on them). Guideline section 2c.
 
 | Gate | When | Command | Time |
 |---|---|---|---|
@@ -18,3 +18,15 @@ Two checks, both read-only, both exit 1 on FAIL (so a script or an autopilot can
 **File gate** (`qa_file.py`): size/fps/codecs, 10–60 s, not shorter than the voice-over, audio = video length, < 99 MB, loudness −21.5…−16.5 LUFS and true peak ≤ −1 dBTP (the range of #24/#25, which Mark judged right; nothing is changed), no silence ≥ 0.9 s (0.5 s at the start), no black ≥ 0.2 s, no freeze ≥ 2 s (warn from 1.2 s), thumbnail 1080×1920 and not black.
 
 Results on 21.12.2026: #25 scene PASS (4 WARN, all real: head under the buttons in shots 7 and 16, Marey cut by the frame edge, cat under the captions); #24 scene FAIL (7, overlapping tanks in shots 1 and 7, missed by the old test) and 15 WARN (officer's face under the captions in shots 7 and 12). Both final files PASS.
+
+## More gates (21.12.2026)
+
+| Gate | Command | What it catches |
+|---|---|---|
+| Text | `python3 eng/qa/qa_text.py NN-tekst.md voNN.txt NN-publikacja.md` | checklist of guideline section 1 (word count, hooks, answer in the 2nd half, forbidden words, title format, years/numbers vs the fact-check table). Written for the #26+ text format; #24/#25 correctly show the answer before 50 % |
+| Sync | `python3 eng/qa/qa_sync.py words.json lektor.wav --vo voNN.txt --film film.mp4` | karaoke times drifted from the real audio, text differing from the script, holes, overlaps (tested with a planted 0.6 s drift) |
+| Frames | `python3 eng/qa/qa_frames.py film.mp4 --sheet sheet.png` | flat/black frames (FAIL), empty middle band, soft or very dark/bright frames (WARN), plus a contact sheet. Measurements, no taste |
+| Kit regression | `python3 eng/qa/regress.py --kit <kit-cartoon> --fonts <dir>` | runs the scene gate on finished films and compares FAIL counts with `baseline.json`; use after any change to `person.js`/`look.js`/`props.js`. `--update` rewrites the baseline |
+| Measure | `python3 eng/qa/measure.py pending` / `median --last 10` | films still waiting for 48 h numbers; median YT views vs the 10 films before. Filling the numbers stays manual (Buffer/Studio) |
+
+Not covered: whether the picture is *good* (composition, humour, hook strength). A vision model could rate the contact sheet from `qa_frames.py`; that needs an API key and is not wired in.

@@ -1,0 +1,26 @@
+{
+ "habakkuk": {
+  "fail": 11,
+  "warn": 23
+ },
+ "colosseum": {
+  "fail": 14,
+  "warn": 15
+ },
+ "egypt_cats": {
+  "fail": 7,
+  "warn": 37
+ },
+ "cat_righting": {
+  "fail": 0,
+  "warn": 4
+ },
+ "inflatable_tanks": {
+  "fail": 7,
+  "warn": 17
+ },
+ "hedy_lamarr": {
+  "fail": 0,
+  "warn": 10
+ }
+}
