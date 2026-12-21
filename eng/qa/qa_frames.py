@@ -6,8 +6,10 @@ in the middle band where the hero must be (x 10-90 %, y 12-70 %), and the share 
   FAIL: a frame that is almost one colour (flat > 92 %) or black/white-out, 3 or more sampled frames in a row.
   WARN: empty middle band (busy < 12 %), soft picture (sharpness under 40 % of the film's median), a very dark or bright frame.
 --sheet writes a contact sheet (every sample, number + time) so a person or a vision model can look at the same frames the gate saw.
+--vision asks Gemini (key in env GEMINI_API_KEY, never printed) to look at the contact sheet and returns WARNINGS only, never FAIL:
+empty or unreadable shots, hero hidden or cut, text unreadable, anything that looks broken. A judgement, not a measurement; read it on the sheet.
 Exit 0 = PASS, 1 = FAIL, 2 = could not run."""
-import json, subprocess, sys, os
+import json, subprocess, sys, os, base64, urllib.request
 import numpy as np
 from PIL import Image, ImageDraw
 
@@ -29,6 +31,28 @@ def measure(f):
     q = (f // 16).reshape(-1, 3).astype(np.int32); k = q[:, 0] * 256 + q[:, 1] * 16 + q[:, 2]
     flat = float(np.bincount(k).max() / len(k))
     return {'bright': float(g.mean()), 'sharp': sharp, 'busy': float(busy.mean()), 'busy_mid': float(mid.mean()), 'flat': flat}
+
+
+PROMPT = ('This is a contact sheet of frames (time stamp on each) from a 9:16 animated YouTube Short in a flat cartoon 3D style, one frame every 0.5 s. '
+          'Captions sit at about 60% height. List ONLY clear problems a viewer would notice, each as "time: problem": empty or boring frame, hero or key action not visible, '
+          'hero cut by the frame edge or hidden behind an object, a person or prop clipping through a wall/object, unreadable or cut-off text, broken or glitchy geometry, '
+          'big unexplained jump between neighbouring frames. Max 8 lines, no praise. If nothing is wrong reply exactly: OK')
+
+
+def vision(sheet):
+    key = os.environ.get('GEMINI_API_KEY')
+    if not key: return None, 'brak GEMINI_API_KEY'
+    body = json.dumps({'contents': [{'parts': [{'text': PROMPT}, {'inline_data': {'mime_type': 'image/png', 'data': base64.b64encode(open(sheet, 'rb').read()).decode()}}]}]}).encode()
+    err = ''
+    for model in (os.environ.get('QA_VISION_MODEL'), 'gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-flash-latest'):
+        if not model: continue
+        rq = urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent', body, {'content-type': 'application/json', 'x-goog-api-key': key})
+        try:
+            r = json.load(urllib.request.urlopen(rq, timeout=90))
+            return r['candidates'][0]['content']['parts'][0]['text'].strip(), None
+        except Exception as e:
+            err = f"{model}: {type(e).__name__} {getattr(e, 'code', '')}"   # never include the request, it carries the key
+    return None, err
 
 
 def main(a):
@@ -56,6 +80,12 @@ def main(a):
             merged[-1]['to'] = float(k[0].split()[0]); continue
         merged.append({**r, 'kind': k[-1].split(' (')[0], 'from': float(k[0].split()[0]) if r['sev'] == 'WARN' else 0, 'to': float(k[0].split()[0]) if r['sev'] == 'WARN' else 0, 'detail': k[-1]})
     rows = [{'sev': m['sev'], 'text': m['text'] if m['sev'] == 'FAIL' or m['from'] == m['to'] else f"{m['from']:.1f}-{m['to']:.1f} s: {m['detail']}"} for m in merged]
+    if '--vision' in a:
+        sheet = opt('--sheet')
+        if not sheet: print('--vision wymaga --sheet'); return 2
+        txt, err = vision(sheet)
+        if err: rows.append({'sev': 'WARN', 'text': 'ocena modelu niedostępna: ' + err})
+        elif txt != 'OK': rows += [{'sev': 'WARN', 'text': 'model: ' + l.strip('-* ')} for l in txt.splitlines() if l.strip()]
     for r in rows: print(f"{r['sev']:<4} {r['text']}")
     warn = len(rows) - fail
     print(f"KLATKI: {'FAIL' if fail else 'PASS'}  {fail} błędów, {warn} ostrzeżeń ({len(fr)} klatek co {every} s)")
