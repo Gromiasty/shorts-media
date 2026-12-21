@@ -30,3 +30,9 @@ Results on 21.12.2026: #25 scene PASS (4 WARN, all real: head under the buttons 
 | Measure | `python3 eng/qa/measure.py pending` / `median --last 10` | films still waiting for 48 h numbers; median YT views vs the 10 films before. Filling the numbers stays manual (Buffer/Studio) |
 
 `qa_frames.py --sheet s.png --vision` also sends the contact sheet to Gemini (key from env `GEMINI_API_KEY`, model `gemini-3.5-flash-lite`, fallbacks `gemini-3.5-flash`, `gemini-flash-latest`; `QA_VISION_MODEL` overrides) and prints its findings as WARN only, never FAIL. Checked on #25/#26 finals (silent) and on a flat clip (flags empty frames). It is a judgement, so read warnings on the sheet. Not covered: whether the film is *good* (humour, hook strength).
+
+## One command: `qa_all.py` (21.12.2026)
+
+`python3 eng/qa/qa_all.py --text NN-tekst.md --vo voNN.txt --pub NN-publikacja.md --words words.json --lektor lektor.wav --scene scene.js --kit <kit-cartoon> --film film.mp4 --thumb t.png [--draft] [--vision] --out report.json`
+
+Each stage runs when its inputs are given (text, sync, scene, file, frames), so the same command serves before the draft (text + sync + scene) and after the render (file + frames). Exit 0 = PASS, 1 = FAIL. The JSON has `verdict`, `stages`, `blockers` (each with `stage`, `kind`, `text` incl. shot and seconds, `hint` = what to change) and `warnings`. A blocker is every FAIL plus: a face hidden behind something, a head cut by the frame (each 0.5 s or longer), target out of frame, empty middle of the picture, any remark by the vision model, and a vision review that could not run (missing review = hold). Checked: #26 and #25 finals PASS (0 blockers), a flat clip FAILs. Stage run needs `three` + fonts next to the kit (see `regress.py`) and `GEMINI_API_KEY` for `--vision`.
