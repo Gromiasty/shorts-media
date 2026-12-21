@@ -1,0 +1,20 @@
+# eng/qa: automatic quality gates for cartoon Shorts
+
+Two checks, both read-only, both exit 1 on FAIL (so a script or an autopilot can stop on them). Guideline section 2c.
+
+| Gate | When | Command | Time |
+|---|---|---|---|
+| Scene | before every draft goes to Mark | `node eng/qa/qa_scene.mjs scene/scene.js --kit ~/kit/cartoon --out out/qa_scene.json` | ~5 s |
+| File | before publishing (and on the draft with `--draft`) | `python3 eng/qa/qa_file.py final.mp4 --vo audio/lektor.wav --thumb thumb.png` | ~30 s |
+
+**Scene gate** (`qa.js`, runs in the kit page, no rendering): every draft frame (15 fps), both shots of a cross-fade.
+- FAIL: person inside a solid or through a wall (outline read from the person's drawing, head and arms included), two people in one spot, a moving prop inside a still solid (both directions), camera inside a solid, the shot's `focusOn` out of frame for 0.5 s or more.
+- WARN: head or `focusOn` under the captions or YouTube's buttons/title, head cut by the frame, subject or face hidden behind something, flat person seen from the side, camera within 15 cm of a surface, a collision under 4% of the frame height.
+- Ignored: anything out of frame, transparent materials, glows (`MeshBasicMaterial` with `toneMapped: false`), floors, parts of one model whose common group is under 6 m, things resting on the surface below them, hills unless the prop's centre is buried.
+- Scene options: `window.QA_ALLOW = [{match: 'regex', why: 'reason'}]`, `window.QA_IGNORE = [obj]`, `window.QA_ZONES`, `window.NAMES` (Map person → name).
+- The kit is not modified: `qa_scene.mjs` serves `look.js` with one line that exposes `play()`'s clip as `window.CARTOON.clip`.
+- `--selftest <t0>` plants five known mistakes from second t0 (pick a moment with two people in shot); all five must come out FAIL. Run it after any change to `qa.js`.
+
+**File gate** (`qa_file.py`): size/fps/codecs, 10–60 s, not shorter than the voice-over, audio = video length, < 99 MB, loudness −21.5…−16.5 LUFS and true peak ≤ −1 dBTP (the range of #24/#25, which Mark judged right; nothing is changed), no silence ≥ 0.9 s (0.5 s at the start), no black ≥ 0.2 s, no freeze ≥ 2 s (warn from 1.2 s), thumbnail 1080×1920 and not black.
+
+Results on 21.12.2026: #25 scene PASS (4 WARN, all real: head under the buttons in shots 7 and 16, Marey cut by the frame edge, cat under the captions); #24 scene FAIL (7, overlapping tanks in shots 1 and 7, missed by the old test) and 15 WARN (officer's face under the captions in shots 7 and 12). Both final files PASS.
