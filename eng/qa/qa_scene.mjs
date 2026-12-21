@@ -83,4 +83,12 @@ if (outFile) await writeFile(outFile, JSON.stringify(rep, null, 1));
 const r2 = x => x.toFixed(2);
 for (const r of rep.rows) console.log(`${r.sev.padEnd(4)} ${r2(r.from)}-${r2(r.to)} s  ujęcie ${r.shot}  [${r.kind}] ${r.text}${r.why ? '  (wyjątek: ' + r.why + ')' : ''}`);
 console.log(`SCENA: ${rep.fail ? 'FAIL' : 'PASS'}  ${rep.fail} błędów, ${rep.warn} ostrzeżeń, ${rep.frames} klatek co ${r2(rep.step)} s`);
+if (args.includes('--selftest')) {   // every planted mistake must be a FAIL row at its time, of the kind that fits it
+  const planted = await evaluate('window.QA_PLANTED || []'), want = {box: 'kolizja', wall: 'kolizja', slide: 'kolizja', cage: 'kamera', pair: 'kolizja'}; let ok = 0;
+  for (const n of Object.keys(want)) {
+    const pl = planted.find(x => x.name === n), hit = pl && rep.rows.some(r => r.sev === 'FAIL' && r.kind === want[n] && r.to >= pl.from - 0.1 && r.from <= pl.to + 0.15);
+    ok += !!hit; console.log(`SELFTEST ${n.padEnd(5)} ${!pl ? 'NIE PODŁOŻONO (brak osób w kadrze od ' + t0 + ' s: wybierz inne t0)' : hit ? 'wykryty ' + r2(pl.from) + ' s' : 'PRZEPUSZCZONY ' + r2(pl.from) + ' s'}`);
+  }
+  console.log(`SELFTEST: ${ok === 5 ? 'PASS' : 'FAIL'}  ${ok}/5`); await stop(ok === 5 ? 0 : 1);
+}
 await stop(rep.fail ? 1 : 0);
