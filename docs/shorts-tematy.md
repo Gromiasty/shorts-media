@@ -39,6 +39,7 @@ Jedno źródło prawdy o tym, co już wybrane i zrobione. Zadanie „Propozycje 
 | #28 | Yakhchāl (perska lodownia, ok. 400 p.n.e.): jak lód przetrwał pustynne lato | budynek + fizyka, WTF + LOL, zagadka „jak błotny stożek trzyma lód w lipcu?” → lód robi zima (płytkie baseny w cieniu muru, nocne wypromieniowanie ciepła), sarooj, komin cieplny, odpływ | słońce w okularach topi kostkę lodu na piasku → kostka w okularach w progu stożka, słońce się poci, tabliczka CLOSED; ofiara: słońce | automat 22.12 rano (`yakhchal/`), tekst `28-yakhchal-tekst.md`, publikacja 22.12 shareNow |
 | #29 | Brąz vs żelazo: dlaczego gorszy metal wygrał | A/B, materiał, WTF + LOL, zagadka „dlaczego armie porzuciły lepszy brąz dla żelaza, które się gięło?” → rudy żelaza są prawie wszędzie, cyna rzadka i daleka (Uluburun, Uzbekistan); bez tezy o „braku cyny” (hipoteza słabo potwierdzona, Erb-Satullo 2019); stal dopiero później | gigantyczny miecz tnie kowadło jak tort → ten sam miecz gnie się na znudzonym arbuzie (callback: stal kroi arbuza); ofiara: kowadło, miecz, arbuz | automat 23.12 (`bronze_iron/`), tekst `29-braz-zelazo-tekst.md`, publikacja 23.12 shareNow |
 | #30 | Balista torsyjna napędzana włosami (Rzym, Witruwiusz) | broń + mechanizm, WTF + LOL, zagadka „jak broń działa na włosy, skoro ramiona się nie wyginają?” → ramiona tkwią w skręconych wiązkach włosów lub ścięgien, strojonych na ten sam dźwięk; Rodos wysłał włosy jako pomoc wojskową (Polibiusz 4.56) | balista z grzywą jak z reklamy szamponu rozwala mur → inżynier czesze ją grzebieniem; ofiara: mur | automat 24.12 (`hair_ballista/`), tekst `30-balista-wlosy-tekst.md`, publikacja 24.12 shareNow; sejsmoskop Zhang Henga (następny w kolejce) pominięty: mechanizm i skuteczność sporne |
+| #31 | Zegar wieżowy na spadający kamień (wychwyt wrzecionowy z kolebnikiem, XIV w.) | mechanizm, WTF + LOL, zagadka „jak spadający kamień odmierza cały dzień, skoro spadanie przyspiesza?” → kamień musi pytać o każdy krok: dwie płytki łapią na zmianę zęby koła koronowego, belka nadaje rytm; pilum (druga opcja z komentarza #30) pominięte, bo cel wyginania trzonu sporny | olbrzymi głaz z miną miażdży gigantyczny budzik → zegarmistrz głaszcze mały kamień pod zegarem; ofiara: budzik | automat 25.12 (`tower_clock/`), tekst `31-zegar-wiezowy-tekst.md`, publikacja 25.12 shareNow |
 
 ## Zaplanowane (propozycje z 20.11.2026, kolejność robocza, teksty jeszcze niepisane)
 
@@ -69,7 +70,6 @@ Onoda, Emu (wojna), Wojtek (niedźwiedź), Pigeon, Kleopatra, GTA 6 „Gamers Ou
 - Torsyjna balista na włosach i ścięgnach (propozycja 23.11; WTF)
 - Pazur Archimedesa (propozycja 23.11; LOL)
 - Onager
-- Zegar wieżowy z wychwytem krawędziowym
 - Mumifikacja w Egipcie (ryzyko ograniczonych reklam przez motyw śmierci, odłożona)
 - Pilum (propozycja 20.11 i 1.12; hook „This spear ruined itself.”; destrukcja; rola zginania trzonu dyskutowana, w tekście „they say”)
 - Vomitorium – tunele Koloseum (WTF + LOL, propozycja 22.11; słowo dopiero w etykiecie)
