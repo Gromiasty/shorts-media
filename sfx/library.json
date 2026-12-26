@@ -1079,5 +1079,32 @@
   "film": "egypt_cats",
   "date": "2026-12-15",
   "file": "effects/meow_grumpy.mp3"
+ },
+ {
+  "file": "sfx/effects/oink.mp3",
+  "name": "oink",
+  "category": "effects",
+  "prompt": "single cute cartoon pig oink, short, funny, dry, close",
+  "source": "ElevenLabs sound-generation",
+  "film": "Forty Pigs (#32)",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "sfx/effects/oink_double.mp3",
+  "name": "oink_double",
+  "category": "effects",
+  "prompt": "happy small pig, two quick snorts and oink oink, cartoon, dry",
+  "source": "ElevenLabs sound-generation",
+  "film": "Forty Pigs (#32)",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "sfx/effects/pig_squeal.mp3",
+  "name": "pig_squeal",
+  "category": "effects",
+  "prompt": "short funny cute cartoon pig squeal of surprise, not distressed, dry",
+  "source": "ElevenLabs sound-generation",
+  "film": "Forty Pigs (#32)",
+  "added": "2026-12-26"
  }
 ]
