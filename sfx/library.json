@@ -1106,5 +1106,41 @@
   "source": "ElevenLabs sound-generation",
   "film": "Forty Pigs (#32)",
   "added": "2026-12-26"
+ },
+ {
+  "file": "sfx/effects/burp_big.mp3",
+  "name": "burp_big",
+  "category": "effects",
+  "prompt": "huge funny cartoon monster burp, long, comedic, dry",
+  "source": "ElevenLabs sound-generation",
+  "film": "Vomitorium (#33)",
+  "added": "2026-12-27"
+ },
+ {
+  "file": "sfx/effects/burp_small.mp3",
+  "name": "burp_small",
+  "category": "effects",
+  "prompt": "short cute cartoon burp, single, comedic, dry",
+  "source": "ElevenLabs sound-generation",
+  "film": "Vomitorium (#33)",
+  "added": "2026-12-27"
+ },
+ {
+  "file": "sfx/effects/crowd_cheer.mp3",
+  "name": "crowd_cheer",
+  "category": "effects",
+  "prompt": "large stadium crowd cheering happily, burst",
+  "source": "ElevenLabs sound-generation",
+  "film": "Vomitorium (#33)",
+  "added": "2026-12-27"
+ },
+ {
+  "file": "sfx/effects/creak_puff.mp3",
+  "name": "creak_puff",
+  "category": "effects",
+  "prompt": "cartoon balloon being inflated, stretching rubber squeak, rising pitch",
+  "source": "ElevenLabs sound-generation",
+  "film": "Vomitorium (#33)",
+  "added": "2026-12-27"
  }
 ]

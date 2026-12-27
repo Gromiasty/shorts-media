@@ -41,6 +41,7 @@ Jedno źródło prawdy o tym, co już wybrane i zrobione. Zadanie „Propozycje 
 | #30 | Balista torsyjna napędzana włosami (Rzym, Witruwiusz) | broń + mechanizm, WTF + LOL, zagadka „jak broń działa na włosy, skoro ramiona się nie wyginają?” → ramiona tkwią w skręconych wiązkach włosów lub ścięgien, strojonych na ten sam dźwięk; Rodos wysłał włosy jako pomoc wojskową (Polibiusz 4.56) | balista z grzywą jak z reklamy szamponu rozwala mur → inżynier czesze ją grzebieniem; ofiara: mur | automat 24.12 (`hair_ballista/`), tekst `30-balista-wlosy-tekst.md`, publikacja 24.12 shareNow; sejsmoskop Zhang Henga (następny w kolejce) pominięty: mechanizm i skuteczność sporne |
 | #31 | Zegar wieżowy na spadający kamień (wychwyt wrzecionowy z kolebnikiem, XIV w.) | mechanizm, WTF + LOL, zagadka „jak spadający kamień odmierza cały dzień, skoro spadanie przyspiesza?” → kamień musi pytać o każdy krok: dwie płytki łapią na zmianę zęby koła koronowego, belka nadaje rytm; pilum (druga opcja z komentarza #30) pominięte, bo cel wyginania trzonu sporny | olbrzymi głaz z miną miażdży gigantyczny budzik → zegarmistrz głaszcze mały kamień pod zegarem; ofiara: budzik | automat 25.12 (`tower_clock/`), tekst `31-zegar-wiezowy-tekst.md`, publikacja 25.12 shareNow |
 | #32 | Czterdzieści świń kontra zamek (Rochester 1215): podkop pod wieżą | oblężenie + mechanizm, WTF + LOL, zagadka „jak świnie burzą kamienną wieżę?” → górnicy kopią tunel pod jednym narożnikiem, drewniane podpory, ogień na tłuszczu świń (list króla Jana z 25.11.1215); obrońcy przeszli do drugiej połowy, poddał ich głód; narożnik odbudowano jako okrągły | olbrzymia świnia przebija mur i zostawia dziurę w kształcie świni → mała świnka stuka ryjkiem w wielki mur | automat 26.12 (repo `castle_pigs/`) |
+| #33 | Vomitorium: jak opróżnić Koloseum z 50 000 ludzi | budynek + przepływ ludzi, LOL + WTF, zagadka „jak opróżnić stadion w kilka minut?” → tłum dzielony, zanim stanie się tłumem: 80 łuków, 76 numerowanych, bilet z numerowanego kawałka ceramiki, własne schody i mały tunel (vomitorium); mit o pokoju do wymiotowania obalony; inny kąt niż #21 (budowa) | zielone Koloseum z twarzą wypluwa fontannę Rzymian → z łuku spokojnie wychodzi senator z poduszką; ofiara: budynek | automat 27.12 (`vomitorium/`), tekst `33-vomitorium-tekst.md`, publikacja 27.12 shareNow |
 
 ## Zaplanowane (propozycje z 20.11.2026, kolejność robocza, teksty jeszcze niepisane)
 
@@ -73,7 +74,7 @@ Onoda, Emu (wojna), Wojtek (niedźwiedź), Pigeon, Kleopatra, GTA 6 „Gamers Ou
 - Onager
 - Mumifikacja w Egipcie (ryzyko ograniczonych reklam przez motyw śmierci, odłożona)
 - Pilum (propozycja 20.11 i 1.12; hook „This spear ruined itself.”; destrukcja; rola zginania trzonu dyskutowana, w tekście „they say”)
-- Vomitorium – tunele Koloseum (WTF + LOL, propozycja 22.11; słowo dopiero w etykiecie)
+- (ZROBIONE jako #33) Vomitorium – tunele Koloseum (WTF + LOL, propozycja 22.11; słowo dopiero w etykiecie)
 - (ZROBIONE jako #32) Podkop pod zamkiem (Rochester 1215; podpalone podpory, zawalenie wieży; propozycja 26.11, tłuszcz tylko jako „they say”)
 - Zamek kołowy (broń z zegarka, propozycja 26.11) i arkebuz vs łuk (A/B, propozycja 26.11)
 - Żelazna bomba z Kaifeng 1232 (propozycja 26.11, wymaga dobrych źródeł i uwagi na słowo „bomb” w miniaturze)
