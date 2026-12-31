@@ -23,7 +23,7 @@ This one had to be wound up like a toy 🗝️ #history #engineering #renaissanc
 
 ## Instagram Reels
 This one had to be wound up like a toy 🗝️
-How many turns of the key before it clicks? 👇 #history #engineering #renaissance #howitworks #inventions
+Which should we explain next: the harbor they towed across the sea, or the gun that replaced the longbow? 👇 #history #engineering #renaissance #howitworks #inventions
 
 ## Facebook (Reels, drugie konto Buffera)
 How do you make fire with no match and no flame? You wind it up 🗝️ How It Works #37
